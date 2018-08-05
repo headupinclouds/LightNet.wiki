@@ -40,3 +40,29 @@ QUICK HACK: Force the path
 ```
 ln -s /Developer/NVIDIA/CUDA-9.0/lib /usr/local/cuda/lib64
 ```
+
+Next we hit an error related to torchvision:
+
+```
+Traceback (most recent call last):
+  File "train_mobile_custom.py", line 15, in <module>
+    from models.rfmobilenetv2plus import RFMobileNetV2Plus
+  File "/Users/dhirvonen/devel/LightNet/models/rfmobilenetv2plus.py", line 6, in <module>
+    from modules import SCSEBlock, InPlaceABN, InPlaceABNWrapper, RFBlock
+  File "/Users/dhirvonen/devel/LightNet/modules/__init__.py", line 4, in <module>
+    from . context_encode import ContextEncodeInplaceABN, ContextEncodeDropInplaceABN
+  File "/Users/dhirvonen/devel/LightNet/modules/context_encode.py", line 4, in <module>
+    import encoding
+  File "/anaconda3/lib/python3.6/site-packages/encoding/__init__.py", line 13, in <module>
+    from . import nn, functions, dilated, parallel, utils, models, datasets
+  File "/anaconda3/lib/python3.6/site-packages/encoding/utils/__init__.py", line 16, in <module>
+    from .presets import load_image
+  File "/anaconda3/lib/python3.6/site-packages/encoding/utils/presets.py", line 5, in <module>
+    import torchvision.transforms as transform
+ModuleNotFoundError: No module named 'torchvision'
+```
+
+Install torchvision
+```
+conda install torchvision -c pytorch
+```
